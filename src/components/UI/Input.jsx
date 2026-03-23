@@ -1,51 +1,32 @@
-/**
- * Componente Input reutilizable
- * Elimina duplicación de estilos de inputs
- */
-const Input = ({ 
-  label, 
-  id, 
-  type = 'text', 
-  placeholder = '', 
-  value = '', 
-  onChange = null,
+export const Input = ({
+  type = 'text',
+  placeholder,
+  value,
+  onChange,
   disabled = false,
-  error = '',
-  required = false,
+  error,
+  label,
   className = '',
-  ...props 
+  ...props
 }) => {
-  const baseInputClass = 'border-2 border-gray-200 w-full p-3 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-200 focus:border-orange-400 transition-all';
-  
-  const errorInputClass = error ? 'border-red-500 focus:ring-red-200 focus:border-red-400' : '';
-
   return (
-    <div className="mb-4">
+    <div className="w-full">
       {label && (
-        <label 
-          htmlFor={id} 
-          className="block text-gray-700 uppercase font-bold text-sm mb-2"
-          aria-label={label}
-        >
+        <label className="block text-sm font-medium text-gray-700 mb-2">
           {label}
-          {required && <span className="text-red-500 ml-1">*</span>}
         </label>
       )}
-      <input 
-        type={type} 
-        id={id}
+      <input
+        type={type}
         placeholder={placeholder}
-        className={`${baseInputClass} ${errorInputClass} ${className}`}
         value={value}
         onChange={onChange}
         disabled={disabled}
-        required={required}
+        className={`input-field ${error ? 'border-red-500 focus:ring-red-500' : ''} ${className}`}
         {...props}
       />
       {error && (
-        <p className="text-red-600 text-xs mt-1" role="alert">
-          {error}
-        </p>
+        <p className="mt-1 text-sm text-red-600">{error}</p>
       )}
     </div>
   );

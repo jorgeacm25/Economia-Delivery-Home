@@ -1,33 +1,123 @@
-# React + Vite
+# ERP Delivery Home
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Un sistema ERP moderno y escalable para gestionar operaciones de una agencia de delivery. Construido con React, Vite, TailwindCSS y Zustand.
 
-Currently, two official plugins are available:
+## 🚀 Características
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Dashboard Interactivo**: Resumen ejecutivo con métricas clave
+- **Módulo de Ventas**: Gestión de ventas y pedidos
+- **Módulo de Inventario**: Control de stock y productos
+- **Módulo de Contabilidad**: Gestión financiera y reportes
+- **Módulo de Pagos**: Administración de transacciones y pagos
+- **Módulo de Clientes**: Base de datos de clientes y contactos
+- **Navegación Responsiva**: Sidebar adaptable a dispositivos móviles
+- **Tema Moderno**: Diseño limpio y profesional con TailwindCSS
+- **Estado Global Centralizado**: Gestión de estado con Zustand
 
-## React Compiler
+## 📋 Estructura del Proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```
+src/
+├── features/              # Módulos principales (features por carpeta)
+│   ├── dashboard/        # Dashboard principal
+│   ├── ventas/          # Módulo de ventas
+│   ├── inventario/      # Módulo de inventario
+│   ├── contabilidad/    # Módulo de contabilidad
+│   ├── pagos/           # Módulo de pagos
+│   └── clientes/        # Módulo de clientes
+├── components/
+│   ├── layout/          # Componentes de layout (Header, Sidebar, MainLayout)
+│   ├── common/          # Componentes reutilizables
+│   └── ui/              # Componentes base de UI (Button, Input, Card, Badge)
+├── stores/              # Stores de Zustand (estado global)
+│   ├── authStore.js     # Estado de autenticación
+│   └── uiStore.js       # Estado de UI
+├── hooks/               # Custom hooks
+├── utils/               # Funciones de utilidad
+├── styles/              # Estilos globales
+└── router/              # Configuración de rutas
+```
 
-## Expanding the ESLint configuration
+## 🛠️ Tecnologías
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React 19+**: Librería UI
+- **Vite 8**: Build tool y dev server
+- **TailwindCSS 3**: Framework CSS
+- **Zustand**: Gestión de estado global
+- **React Router 6**: Enrutamiento
+- **Lucide React**: Iconos
 
-## Actualización automática de progreso
+## ⚙️ Instalación
 
-Este repositorio incluye un workflow de GitHub Actions (`.github/workflows/progress.yml`) que crea o actualiza un archivo `PROGRESS.md` en cada push.
+### Requisitos Previos
+- Node.js 18+ 
+- npm o yarn
 
-Qué hace:
-- Añade/actualiza `PROGRESS.md` con fecha UTC, commit actual, mensaje y archivos cambiados.
-- Hace commit y push del archivo actualizado de nuevo a la misma rama (si hay cambios).
+### Pasos
 
-Cómo probarlo:
-1. Haz cambios y haz commit y push a GitHub.
-2. En la pestaña de Actions del repositorio verás la ejecución del workflow.
-3. Si hay cambios, el workflow actualizará `PROGRESS.md` en la misma rama.
+1. Clonar o descargar el proyecto:
+```bash
+cd economia-delivery-home
+```
 
-Notas:
-- El commit del workflow incluye `[skip ci]` para evitar loops de workflows si tienes otras acciones.
-- Si quieres limitar a ramas específicas, edita `.github/workflows/progress.yml`.
+2. Instalar dependencias:
+```bash
+npm install
+```
+
+3. Iniciar servidor de desarrollo:
+```bash
+npm run dev
+```
+
+La aplicación estará disponible en `http://localhost:5173`
+
+## 📦 Scripts Disponibles
+
+- `npm run dev` - Iniciar servidor de desarrollo
+- `npm run build` - Compilar para producción
+- `npm run preview` - Preview de compilación
+- `npm run lint` - Ejecutar linter
+
+## 🎨 Diseño Responsivo
+
+La aplicación está completamente optimizada para:
+- 📱 Dispositivos móviles
+- 📱 Tablets
+- 🖥️ Pantallas de escritorio
+
+## 🔐 Estado de Autenticación
+
+El sistema incluye auto-login para demostración. Para producción, implementar:
+- Sistema de autenticación real
+- Validación de credenciales
+- Tokens JWT
+
+## 📝 Próximos Pasos
+
+1. **Implementar Módulos**: Completar lógica de cada módulo
+2. **Backend**: Conectar con API backend
+3. **Validación**: Agregar validación de formularios
+4. **Temas**: Implementar modo oscuro/claro
+5. **Notificaciones**: Agregar sistema de notificaciones
+6. **Reportes**: Implementar generación de reportes PDF/Excel
+
+## 🤝 Contribuir
+
+Para contribuir al proyecto, seguir estas pautas:
+1. Mantener la estructura de carpetas existente
+2. Respetar el patrón de features por módulo
+3. Usar componentes reutilizables de UI
+4. Documentar cambios importantes
+
+## 📄 Licencia
+
+Proyecto privado para Delivery Home
+
+## 📧 Contacto
+
+Para consultas sobre el proyecto, contactar al equipo de desarrollo.
+
+---
+
+**Última actualización**: Marzo 2026
